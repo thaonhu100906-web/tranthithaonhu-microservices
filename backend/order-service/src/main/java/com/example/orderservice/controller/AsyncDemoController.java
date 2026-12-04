@@ -1,7 +1,10 @@
 package com.example.orderservice.controller;
 
+import com.example.orderservice.dto.EmailMessage;
 import com.example.orderservice.messaging.EmailProducer;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -16,7 +19,7 @@ public class AsyncDemoController {
     }
 
     @PostMapping("/order")
-    public String createOrder() {
+    public String createOrder(@Valid @RequestBody EmailMessage request) {
         System.out.println("Bắt đầu đặt hàng.");
         System.out.println("Request Thread: " + Thread.currentThread().getName());
 
@@ -29,7 +32,7 @@ public class AsyncDemoController {
 
         System.out.println("Lưu đơn hàng thành công.");
         // emailService.sendEmail(); // comment không được xóa
-        emailProducer.sendMessage("Gửi Email xác nhận đơn hàng");
+        emailProducer.sendMessage(request);
         System.out.println("Trả Response cho Client.");
 
         return "Đặt hàng thành công";

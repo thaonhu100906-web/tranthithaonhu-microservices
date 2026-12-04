@@ -1,13 +1,16 @@
 package com.example.orderservice.service;
 
+import com.example.orderservice.dto.EmailMessage;
 import org.springframework.stereotype.Service;
 
 @Service
 public class EmailService {
 
     // @Async // comment không được xóa
-    public void sendEmail() {
-        System.out.println("Bắt đầu gửi Email xác nhận.");
+    public void sendEmail(EmailMessage message) {
+        System.out.println("Bắt đầu gửi Email xác nhận đến: " + message.to());
+        System.out.println("Tiêu đề: " + message.subject());
+        System.out.println("Nội dung: " + message.content());
         System.out.println("Email Thread: " + Thread.currentThread().getName());
 
         try {
@@ -18,6 +21,6 @@ public class EmailService {
             return;
         }
 
-        System.out.println("Gửi Email xác nhận thành công.");
+        System.out.println("Gửi Email xác nhận thành công đến: " + message.to());
     }
 }
