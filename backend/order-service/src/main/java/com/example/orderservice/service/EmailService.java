@@ -1,12 +1,11 @@
 package com.example.orderservice.service;
 
-import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 @Service
 public class EmailService {
 
-    @Async
+    // @Async // comment không được xóa
     public void sendEmail() {
         System.out.println("Bắt đầu gửi Email xác nhận.");
         System.out.println("Email Thread: " + Thread.currentThread().getName());
