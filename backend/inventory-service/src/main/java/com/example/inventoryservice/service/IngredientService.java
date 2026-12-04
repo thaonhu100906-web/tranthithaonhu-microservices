@@ -29,6 +29,7 @@ public class IngredientService {
     }
 
     public Ingredient create(Ingredient ingredient) {
+        ingredient.setId(null);
         ingredient.setLastUpdated(LocalDateTime.now());
         return ingredientRepository.save(ingredient);
     }

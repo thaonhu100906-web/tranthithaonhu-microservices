@@ -1,6 +1,11 @@
 package com.example.inventoryservice.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -13,21 +18,31 @@ public class Ingredient {
     private Long id;
 
     @Column(nullable = false, length = 150)
+    @NotBlank
+    @Size(max = 150)
     private String name;
 
     @Column(nullable = false, length = 30)
+    @NotBlank
+    @Size(max = 30)
     private String unit;
 
     @Column(nullable = false)
+    @NotNull
+    @PositiveOrZero
     private Double quantity;
 
     @Column(name = "min_threshold")
+    @PositiveOrZero
     private Double minThreshold;
 
     @Column(name = "price_per_unit", precision = 12, scale = 2)
+    @PositiveOrZero
+    @Digits(integer = 10, fraction = 2)
     private BigDecimal pricePerUnit;
 
     @Column(length = 150)
+    @Size(max = 150)
     private String supplier;
 
     @Column(name = "last_updated")
